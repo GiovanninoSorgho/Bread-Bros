@@ -1,0 +1,13 @@
+{
+  "name": "bread-bros-functions",
+  "description": "Bread Bros - Firebase Cloud Functions (Square Payments)",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.0",
+    "square": "^38.0.0"
+  }
+}

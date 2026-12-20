@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander - Bread Bros</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="order-page">
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="img/Sub Logo(5).png" alt="Bread Bros" class="logo-img">
+                    <span>Bread Bros</span>
+                </a>
+                <div class="nav-right-mobile">
+                    <a href="#" class="mobile-cart-icon" onclick="goToCart(); return false;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count-mobile" class="cart-count">0</span>
+                    </a>
+                    <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">
+                        <span id="lang-label-mobile">EN</span>
+                    </button>
+                    <div class="nav-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link" data-fr="Accueil" data-en="Home">Accueil</a>
+                    <a href="index.html#menu" class="nav-link" data-fr="Menu" data-en="Menu">Menu</a>
+                    <a href="#" class="nav-link cart-link" onclick="goToCart(); return false;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-fr="Panier" data-en="Cart">Panier</span> <span id="cart-count" class="cart-count">0</span>
+                    </a>
+                    <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">
+                        <span id="lang-label">EN</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Customer Type Selection -->
+    <section class="customer-type-section" id="customer-type-section">
+        <div class="container">
+            <div class="customer-type-content">
+                <h2>Bienvenue chez Bread Bros !</h2>
+                <p>Pour mieux vous servir, êtes-vous :</p>
+                <div class="customer-type-buttons">
+                    <button class="customer-type-btn" onclick="selectCustomerType('new')">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Première commande</span>
+                        <small>Créez votre carte de fidélité</small>
+                    </button>
+                    <button class="customer-type-btn" onclick="selectCustomerType('existing')">
+                        <i class="fas fa-id-card"></i>
+                        <span>Client fidèle</span>
+                        <small>J'ai déjà ma carte</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Card Input for Existing Customers -->
+    <section class="loyalty-section" id="loyalty-section" style="display: none;">
+        <div class="container">
+            <div class="loyalty-content">
+                <h3>Entrez votre numéro de carte de fidélité</h3>
+                <div class="loyalty-input-group">
+                    <input type="text" id="loyalty-number" placeholder="Ex: AB1234" maxlength="6">
+                    <button onclick="validateLoyalty()" class="btn-validate">Valider</button>
+                </div>
+                <p class="loyalty-help">Votre numéro est composé de vos initiales + les 4 derniers chiffres de votre téléphone</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Info for New Customers -->
+    <section class="customer-info-section" id="customer-info-section" style="display: none;">
+        <div class="container">
+            <div class="customer-info-content">
+                <h3>Vos informations</h3>
+                <form id="customer-form" class="customer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    <button type="button" onclick="saveCustomerInfo()" class="btn-continue">Continuer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order-section" style="display: none;">
+        <div class="container">
+            <div class="order-content">
+                <h2>Composez votre commande</h2>
+                
+                <!-- Product Selection Tabs -->
+                <div class="product-tabs">
+                    <button class="tab-btn active" onclick="switchProduct('pain')">
+                        <i class="fas fa-bread-slice"></i>
+                        Pain Brochette
+                    </button>
+                    <button class="tab-btn" onclick="switchProduct('box')">
+                        <i class="fas fa-box"></i>
+                        Box Gourmande
+                    </button>
+                    <button class="tab-btn" onclick="switchProduct('combo')">
+                        <i class="fas fa-utensils"></i>
+                        Formule Combo
+                    </button>
+                    <button class="tab-btn" onclick="switchProduct('extras')">
+                        <i class="fas fa-plus"></i>
+                        Extras
+                    </button>
+                </div>
+
+                <!-- Pain Brochette Configuration -->
+                <div id="pain-config" class="product-config active">
+                    <div class="config-header">
+                        <h3>Pain Brochette</h3>
+                        <p>Personnalisez votre pain brochette signature</p>
+                    </div>
+                    
+                    <div class="config-section">
+                        <label class="config-label">Choix de viande *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="pain-meat" value="poulet" data-price="15">
+                                <span class="radio-custom"></span>
+                                <span class="option-content">
+                                    <span class="option-name">Poulet</span>
+                                    <span class="option-price">$15</span>
+                                </span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pain-meat" value="boeuf" data-price="17">
+                                <span class="radio-custom"></span>
+                                <span class="option-content">
+                                    <span class="option-name">Bœuf</span>
+                                    <span class="option-price">$17</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Type de légumes *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="pain-vegetable-type" value="crus">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Légumes crus</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pain-vegetable-type" value="cuits">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Légumes cuits</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section" id="pain-raw-vegetables" style="display: none;">
+                        <label class="config-label">Légumes crus</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-raw-vegetables" value="oignon" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Oignon</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-raw-vegetables" value="tomate" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Tomate</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-raw-vegetables" value="concombre" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Concombre</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section" id="pain-cooked-vegetables" style="display: none;">
+                        <label class="config-label">Légumes cuits</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-cooked-vegetables" value="oignon-cuit" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Oignon</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-cooked-vegetables" value="concombre-cuit" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Concombre</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-cooked-vegetables" value="poivron-rouge" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Poivron rouge</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-cooked-vegetables" value="poivron-vert" disabled>
+                                <span class="checkbox-custom"></span>
+                                <span>Poivron vert</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Sauces</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option featured">
+                                <input type="checkbox" name="pain-sauces" value="pink-mayo">
+                                <span class="checkbox-custom"></span>
+                                <span>Pink Mayo <span class="bestseller">Best Seller</span></span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="mayonnaise">
+                                <span class="checkbox-custom"></span>
+                                <span>Mayonnaise</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="honey-mustard">
+                                <span class="checkbox-custom"></span>
+                                <span>Honey Mustard</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="marinade-verte">
+                                <span class="checkbox-custom"></span>
+                                <span>Marinade verte (persil)</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="piment-doux">
+                                <span class="checkbox-custom"></span>
+                                <span>Piment doux</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="piment-frais">
+                                <span class="checkbox-custom"></span>
+                                <span>Piment frais</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pain-sauces" value="arome-maggi">
+                                <span class="checkbox-custom"></span>
+                                <span>Arôme Maggi</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Extra viande (+$2)</label>
+                        <label class="checkbox-option extra">
+                            <input type="checkbox" id="pain-extra-meat" data-price="2">
+                            <span class="checkbox-custom"></span>
+                            <span>Ajouter extra viande <span class="extra-price">+$2</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Box Gourmande Configuration -->
+                <div id="box-config" class="product-config">
+                    <div class="config-header">
+                        <h3>Box Gourmande - $20</h3>
+                        <p>Style poutine revisité avec nos saveurs authentiques</p>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Choix de base *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="box-base" value="frites">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Frites</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="box-base" value="banane-plantain">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Banane Plantain</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Choix de viande *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="box-meat" value="poulet">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Poulet</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="box-meat" value="boeuf">
+                                <span class="radio-custom"></span>
+                                <span class="option-name">Bœuf</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Assortiment de légumes cuits (inclus)</label>
+                        <div class="included-items">
+                            <span class="included-item">Poivron rouge</span>
+                            <span class="included-item">Poivron vert</span>
+                            <span class="included-item">Oignon</span>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Sauce spéciale gourmet (incluse)</label>
+                        <div class="included-items">
+                            <span class="included-item featured">Sauce spéciale Bread Bros</span>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <label class="config-label">Extra viande (+$2)</label>
+                        <label class="checkbox-option extra">
+                            <input type="checkbox" id="box-extra-meat" data-price="2">
+                            <span class="checkbox-custom"></span>
+                            <span>Ajouter extra viande <span class="extra-price">+$2</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Combo Configuration -->
+                <div id="combo-config" class="product-config">
+                    <div class="config-header">
+                        <h3>Formule Combo - $27</h3>
+                        <p>Pain + Boisson + Accompagnement - L'expérience complète</p>
+                    </div>
+
+                    <div class="combo-components">
+                        <div class="combo-component">
+                            <h4><i class="fas fa-bread-slice"></i> Pain Brochette</h4>
+                            <div class="config-section">
+                                <label class="config-label">Choix de viande *</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-meat" value="poulet">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Poulet</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-meat" value="boeuf">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Bœuf</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Simplified sauce selection for combo -->
+                            <div class="config-section">
+                                <label class="config-label">Sauce principale</label>
+                                <select class="select-input" name="combo-sauce">
+                                    <option value="pink-mayo">Pink Mayo (Recommandé)</option>
+                                    <option value="mayonnaise">Mayonnaise</option>
+                                    <option value="honey-mustard">Honey Mustard</option>
+                                    <option value="marinade-verte">Marinade verte</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="combo-component">
+                            <h4><i class="fas fa-utensils"></i> Accompagnement</h4>
+                            <div class="config-section">
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-side" value="frites">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Frites</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-side" value="alloco">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Alloco (Banane plantain)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="combo-component">
+                            <h4><i class="fas fa-glass-water"></i> Boisson</h4>
+                            <div class="config-section">
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-drink" value="bissap">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Bissap</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-drink" value="gingembre">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Gingembre</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="combo-drink" value="citron-menthe">
+                                        <span class="radio-custom"></span>
+                                        <span class="option-name">Citron-Menthe</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extras Configuration -->
+                <div id="extras-config" class="product-config">
+                    <div class="config-header">
+                        <h3>Extras & Accompagnements</h3>
+                        <p>Complétez votre repas</p>
+                    </div>
+
+                    <div class="extras-grid">
+                        <div class="extra-item">
+                            <h4>Frites</h4>
+                            <p>Croustillantes et dorées</p>
+                            <div class="extra-price">$5</div>
+                            <button type="button" onclick="addExtra('frites', 5)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                        <div class="extra-item">
+                            <h4>Alloco</h4>
+                            <p>Banane plantain frite</p>
+                            <div class="extra-price">$5</div>
+                            <button type="button" onclick="addExtra('alloco', 5)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                        <div class="extra-item">
+                            <h4>Bissap</h4>
+                            <p>Boisson fraîche maison</p>
+                            <div class="extra-price">$5</div>
+                            <button type="button" onclick="addExtra('bissap', 5)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                        <div class="extra-item">
+                            <h4>Gingembre</h4>
+                            <p>Boisson fraîche maison</p>
+                            <div class="extra-price">$5</div>
+                            <button type="button" onclick="addExtra('gingembre', 5)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                        <div class="extra-item">
+                            <h4>Citron-Menthe</h4>
+                            <p>Boisson fraîche maison</p>
+                            <div class="extra-price">$5</div>
+                            <button type="button" onclick="addExtra('citron-menthe', 5)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                        <div class="extra-item">
+                            <h4>Œuf Bouilli</h4>
+                            <p>Complément protéiné</p>
+                            <div class="extra-price">$2</div>
+                            <button type="button" onclick="addExtra('oeuf-bouilli', 2)" class="btn-add-extra">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Instructions -->
+                <div class="special-instructions">
+                    <label for="special-notes" class="config-label">Instructions spéciales</label>
+                    <textarea id="special-notes" placeholder="Allergies, préférences de cuisson, instructions de livraison..." rows="3"></textarea>
+                </div>
+
+                <!-- Add to Cart Button -->
+                <div class="add-to-cart-section">
+                    <div class="price-display">
+                        <span class="current-price" id="current-price">$0</span>
+                    </div>
+                    <button type="button" onclick="addToCart()" class="btn-add-to-cart" disabled>
+                        <i class="fas fa-cart-plus"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section" id="cart-section" style="display: none;">
+        <div class="container">
+            <div class="cart-content">
+                <h2><i class="fas fa-shopping-cart"></i> Votre panier</h2>
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>Total: <span id="cart-total">$0</span></span>
+                    </div>
+                    <div class="loyalty-points">
+                        <span>Points à gagner: <span id="points-to-earn">0</span> points</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button onclick="goBackToOrderFromCart()" class="btn-back-to-order">
+                            <i class="fas fa-plus"></i>
+                            Ajouter des articles
+                        </button>
+                        <button onclick="proceedToCheckout()" class="btn-checkout">
+                            <i class="fas fa-check"></i>
+                            Procéder au paiement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section class="delivery-section" id="delivery-section" style="display: none;">
+        <div class="container">
+            <div class="delivery-content">
+                <h2>Mode de réception</h2>
+
+                <!-- Pickup vs Delivery choice -->
+                <div class="delivery-type-buttons">
+                    <button class="delivery-type-btn active" id="btn-pickup" onclick="selectDeliveryType('pickup')">
+                        <i class="fas fa-walking"></i>
+                        <span>Pick-up</span>
+                        <small>Retirer sur place · Gratuit</small>
+                    </button>
+                    <button class="delivery-type-btn" id="btn-delivery" onclick="selectDeliveryType('delivery')">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Livraison</span>
+                        <small>À votre adresse</small>
+                    </button>
+                </div>
+
+                <!-- Delivery address (shown only if delivery selected) -->
+                <div class="delivery-address-section" id="delivery-address-section" style="display: none;">
+                    <h3><i class="fas fa-map-marker-alt"></i> Votre adresse de livraison</h3>
+
+                    <div class="address-input-group">
+                        <div class="address-input-wrapper">
+                            <input type="text" id="delivery-address" placeholder="Entrez votre adresse complète..." autocomplete="off">
+                            <div class="address-suggestions" id="address-suggestions"></div>
+                        </div>
+                        <button type="button" class="btn-locate" onclick="detectMyPosition()" title="Utiliser ma position">
+                            <i class="fas fa-crosshairs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="map-container" id="map-container" style="display: none;">
+                        <div id="delivery-map"></div>
+                    </div>
+
+                    <!-- Delivery Info Card -->
+                    <div class="delivery-info-card" id="delivery-info-card" style="display: none;">
+                        <div class="delivery-info-row">
+                            <div class="delivery-info-item">
+                                <i class="fas fa-route"></i>
+                                <div>
+                                    <span class="delivery-info-label">Distance</span>
+                                    <span class="delivery-info-value" id="delivery-distance">—</span>
+                                </div>
+                            </div>
+                            <div class="delivery-info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <span class="delivery-info-label">Temps estimé</span>
+                                    <span class="delivery-info-value" id="delivery-time">—</span>
+                                </div>
+                            </div>
+                            <div class="delivery-info-item highlight">
+                                <i class="fas fa-dollar-sign"></i>
+                                <div>
+                                    <span class="delivery-info-label">Frais de livraison</span>
+                                    <span class="delivery-info-value" id="delivery-fee">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery fee grid -->
+                    <div class="delivery-fee-grid">
+                        <h4>Grille tarifaire</h4>
+                        <div class="fee-grid-items">
+                            <div class="fee-item"><span>0 - 3 km</span><span class="fee-price">$2</span></div>
+                            <div class="fee-item"><span>3 - 5 km</span><span class="fee-price">$3</span></div>
+                            <div class="fee-item"><span>5 - 8 km</span><span class="fee-price">$5</span></div>
+                            <div class="fee-item"><span>8 - 12 km</span><span class="fee-price">$7</span></div>
+                            <div class="fee-item unavailable"><span>12+ km</span><span class="fee-price">Non disponible</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Summary -->
+                <div class="delivery-summary">
+                    <div class="delivery-summary-row">
+                        <span>Sous-total articles</span>
+                        <span id="delivery-subtotal">$0</span>
+                    </div>
+                    <div class="delivery-summary-row" id="delivery-fee-row" style="display: none;">
+                        <span>Frais de livraison</span>
+                        <span id="delivery-fee-amount">$0</span>
+                    </div>
+                    <div class="delivery-summary-row total">
+                        <span>Total</span>
+                        <span id="delivery-total">$0</span>
+                    </div>
+                </div>
+
+                <div class="delivery-actions">
+                    <button onclick="goBackToCartFromDelivery()" class="btn-back">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour au panier
+                    </button>
+                    <button onclick="proceedToPayment()" class="btn-continue-delivery" id="btn-continue-delivery">
+                        <i class="fas fa-arrow-right"></i>
+                        Continuer vers le paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment-section" style="display: none;">
+        <div class="container">
+            <div class="payment-content">
+                <h2>Choisissez votre mode de paiement</h2>
+                <div class="order-summary">
+                    <h3>Récapitulatif de votre commande</h3>
+                    <div id="payment-order-summary" class="payment-order-items">
+                        <!-- Order items will be populated here -->
+                    </div>
+                    <div class="payment-total">
+                        <span>Total à payer: <span id="payment-total">$0</span></span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>Mode de paiement</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="cash">
+                            <span class="payment-custom"></span>
+                            <div class="payment-info">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span class="payment-name">Paiement comptant</span>
+                                <small>Paiement à la livraison ou au retrait</small>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="card">
+                            <span class="payment-custom"></span>
+                            <div class="payment-info">
+                                <i class="fas fa-credit-card"></i>
+                                <span class="payment-name">Carte de crédit</span>
+                                <small>Visa, MasterCard, American Express</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Square Card Form -->
+                <div id="square-card-container" class="square-card-container" style="display:none;">
+                    <h3><i class="fas fa-lock"></i> Informations de carte</h3>
+                    <div id="card-container"></div>
+                    <div id="square-errors" class="square-errors"></div>
+                </div>
+
+                <div class="payment-actions">
+                    <button onclick="goBackToDelivery()" class="btn-back">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour
+                    </button>
+                    <button onclick="processPayment()" class="btn-pay" disabled>
+                        <i class="fas fa-lock"></i>
+                        Confirmer et payer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation -->
+    <section class="confirmation-section" id="confirmation-section" style="display: none;">
+        <div class="container">
+            <div class="confirmation-content">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Commande confirmée !</h2>
+                <div class="order-details">
+                    <p>Merci pour votre commande. Vous serez bientôt contacté pour la confirmation.</p>
+                    <div class="loyalty-info" id="loyalty-info">
+                        <!-- Loyalty information will be populated here -->
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Nous vous contacterons au :</strong></p>
+                        <p id="customer-contact"></p>
+                    </div>
+                </div>
+                <div class="confirmation-actions">
+                    <button onclick="startNewOrder()" class="btn-new-order">
+                        <i class="fas fa-plus"></i>
+                        Nouvelle commande
+                    </button>
+                    <button onclick="window.location.href='index.html'" class="btn-home">
+                        <i class="fas fa-home"></i>
+                        Retour à l'accueil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="order.js"></script>
+    <script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bread Bros - Authentic African Street Food</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="img/Sub Logo(5).png" alt="Bread Bros" class="logo-img">
+                    <span>Bread Bros</span>
+                </a>
+                <div class="nav-right-mobile">
+                    <a href="order.html" class="mobile-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                    <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">
+                        <span id="lang-label-mobile">EN</span>
+                    </button>
+                    <div class="nav-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+                <div class="nav-menu">
+                    <a href="#about" class="nav-link" data-fr="À propos" data-en="About">À propos</a>
+                    <a href="#menu" class="nav-link" data-fr="Menu" data-en="Menu">Menu</a>
+                    <a href="#services" class="nav-link" data-fr="Services" data-en="Services">Services</a>
+                    <a href="#contact" class="nav-link" data-fr="Contact" data-en="Contact">Contact</a>
+                    <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">
+                        <span id="lang-label">EN</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge" data-fr="Street Food Africaine" data-en="African Street Food">Street Food Africaine</div>
+                <h1 class="hero-title">
+                    <span data-fr="Des Saveurs" data-en="Flavors">Des Saveurs</span><br>
+                    <span class="highlight" data-fr="Authentiques" data-en="Authentic">Authentiques</span>
+                    <span data-fr="& Modernes" data-en="& Modern">& Modernes</span>
+                </h1>
+                <p class="hero-description" data-fr="Découvrez notre pain brochette signature et nos recettes inspirées de la street food africaine. Fraîcheur, qualité et saveurs uniques à chaque bouchée." data-en="Discover our signature bread brochette and recipes inspired by African street food. Freshness, quality, and unique flavors in every bite.">
+                    Découvrez notre pain brochette signature et nos recettes inspirées de la street food africaine. Fraîcheur, qualité et saveurs uniques à chaque bouchée.
+                </p>
+                <div class="hero-buttons">
+                    <button class="cta-button primary" onclick="window.location.href='order.html'">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-fr="Commander" data-en="Order Now">Commander</span>
+                    </button>
+                    <button class="cta-button secondary" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-utensils"></i>
+                        <span data-fr="Voir le Menu" data-en="View Menu">Voir le Menu</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>500+</strong>
+                        <span data-fr="Clients satisfaits" data-en="Happy customers">Clients satisfaits</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <strong>4.9 <i class="fas fa-star" style="color:#F39C12;font-size:0.8rem;"></i></strong>
+                        <span data-fr="Note moyenne" data-en="Average rating">Note moyenne</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <strong>30 min</strong>
+                        <span data-fr="Livraison rapide" data-en="Fast delivery">Livraison rapide</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="img/AfricaSpicey.png" alt="Pain Brochette Bread Bros" class="hero-food-direct" />
+                    <div class="hero-image-badge">
+                        <span class="badge-price">$15</span>
+                        <span class="badge-label" data-fr="À partir de" data-en="Starting at">À partir de</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Notre Histoire" data-en="Our Story">Notre Histoire</h2>
+                <p class="section-subtitle" data-fr="Une passion, une vision, une révolution culinaire" data-en="A passion, a vision, a culinary revolution">Une passion, une vision, une révolution culinaire</p>
+            </div>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 data-fr="Notre Mission" data-en="Our Mission">Notre Mission</h3>
+                    <p data-fr="Moderniser la street food locale en apportant fraîcheur, professionnalisme et hygiène tout en préservant l'authenticité des saveurs africaines." data-en="Modernize local street food by bringing freshness, professionalism and hygiene while preserving the authenticity of African flavors.">Moderniser la street food locale en apportant fraîcheur, professionnalisme et hygiène tout en préservant l'authenticité des saveurs africaines.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-star"></i></div>
+                    <h3 data-fr="Qualité Premium" data-en="Premium Quality">Qualité Premium</h3>
+                    <p data-fr="Une expérience culinaire de qualité à prix accessible, avec des ingrédients frais et une préparation soignée." data-en="A quality culinary experience at an accessible price, with fresh ingredients and careful preparation.">Une expérience culinaire de qualité à prix accessible, avec des ingrédients frais et une préparation soignée.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 data-fr="Innovation" data-en="Innovation">Innovation</h3>
+                    <p data-fr="Un branding jeune et moderne pour une clientèle dynamique qui recherche l'authenticité avec un service rapide." data-en="Young and modern branding for a dynamic clientele seeking authenticity with fast service.">Un branding jeune et moderne pour une clientèle dynamique qui recherche l'authenticité avec un service rapide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Notre Menu" data-en="Our Menu">Notre Menu</h2>
+                <p class="section-subtitle" data-fr="Des saveurs authentiques, une expérience moderne" data-en="Authentic flavors, a modern experience">Des saveurs authentiques, une expérience moderne</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item featured">
+                    <div class="menu-item-badge signature">Signature</div>
+                    <div class="menu-item-image"><img src="./img/breadbro.jpg" alt="Pain Brochette" /></div>
+                    <div class="menu-item-content">
+                        <h3>Pain Brochette</h3>
+                        <p data-fr="Notre spécialité phare inspirée de la street food africaine, revisitée avec soin." data-en="Our flagship specialty inspired by African street food, carefully revisited.">Notre spécialité phare inspirée de la street food africaine, revisitée avec soin.</p>
+                        <div class="menu-item-options">
+                            <div class="option"><span class="option-name" data-fr="Poulet" data-en="Chicken">Poulet</span><span class="option-price">$15</span></div>
+                            <div class="option"><span class="option-name" data-fr="Bœuf" data-en="Beef">Bœuf</span><span class="option-price">$17</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="./img/box.jpg" alt="Box Gourmande" /></div>
+                    <div class="menu-item-content">
+                        <h3>Box Gourmande</h3>
+                        <p data-fr="Style poutine à base de frites ou banane plantain avec votre choix de viande." data-en="Poutine-style with fries or plantain banana with your choice of meat.">Style poutine à base de frites ou banane plantain avec votre choix de viande.</p>
+                        <div class="menu-item-price">$20</div>
+                    </div>
+                </div>
+                <div class="menu-item popular">
+                    <div class="menu-item-badge popular" data-fr="Populaire" data-en="Popular">Populaire</div>
+                    <div class="menu-item-image"><img src="./img/combo.jpg" alt="Formule Combo" /></div>
+                    <div class="menu-item-content">
+                        <h3 data-fr="Formule Combo" data-en="Combo Deal">Formule Combo</h3>
+                        <p data-fr="Pain + Boisson + Accompagnement — L'expérience complète Bread Bros." data-en="Bread + Drink + Side — The complete Bread Bros experience.">Pain + Boisson + Accompagnement — L'expérience complète Bread Bros.</p>
+                        <div class="menu-item-price">$27</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="./img/plantain.jpg" alt="Frites & Alloco" /></div>
+                    <div class="menu-item-content">
+                        <h3>Frites & Alloco</h3>
+                        <p data-fr="Accompagnements croustillants pour sublimer votre repas." data-en="Crispy sides to enhance your meal.">Accompagnements croustillants pour sublimer votre repas.</p>
+                        <div class="menu-item-price">$5</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="./img/bissap.jpg" alt="Boissons Maison" /></div>
+                    <div class="menu-item-content">
+                        <h3 data-fr="Boissons Maison" data-en="Homemade Drinks">Boissons Maison</h3>
+                        <p data-fr="Bissap, gingembre, citron-menthe — fraîcheur garantie." data-en="Hibiscus, ginger, lemon-mint — guaranteed freshness.">Bissap, gingembre, citron-menthe — fraîcheur garantie.</p>
+                        <div class="menu-item-price">$5</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="./img/egg.jpg" alt="Œuf Bouilli" /></div>
+                    <div class="menu-item-content">
+                        <h3 data-fr="Œuf Bouilli" data-en="Boiled Egg">Œuf Bouilli</h3>
+                        <p data-fr="Complément protéiné pour votre pain brochette." data-en="Protein complement for your bread brochette.">Complément protéiné pour votre pain brochette.</p>
+                        <div class="menu-item-price">$2</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Services" data-en="Our Services">Nos Services</h2>
+                <p class="section-subtitle" data-fr="Flexibilité et commodité pour nos clients" data-en="Flexibility and convenience for our customers">Flexibilité et commodité pour nos clients</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-walking"></i></div>
+                    <h3>Pick-up</h3>
+                    <p data-fr="Venez retirer votre commande directement chez nous" data-en="Pick up your order directly from us">Venez retirer votre commande directement chez nous</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-truck"></i></div>
+                    <h3 data-fr="Livraison" data-en="Delivery">Livraison</h3>
+                    <p data-fr="Livraison rapide à domicile" data-en="Fast home delivery">Livraison rapide à domicile</p><p><strong>11h-13h & 17h-20h</strong></p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop"></i></div>
+                    <h3 data-fr="Commande en ligne" data-en="Online Ordering">Commande en ligne</h3>
+                    <p data-fr="Commandez facilement via notre site web" data-en="Order easily through our website">Commandez facilement via notre site web</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opening Hours -->
+    <section class="hours">
+        <div class="container">
+            <div class="hours-content">
+                <div class="hours-icon"><i class="fas fa-clock"></i></div>
+                <h2 data-fr="Horaires d'ouverture" data-en="Opening Hours">Horaires d'ouverture</h2>
+                <div class="hours-info">
+                    <p class="hours-days"><strong data-fr="Mardi - Samedi" data-en="Tuesday - Saturday">Mardi - Samedi</strong></p>
+                    <p class="hours-detail" data-fr="Ouvert toute la journée" data-en="Open all day">Ouvert toute la journée</p>
+                    <p class="delivery-hours">
+                        <i class="fas fa-truck"></i>
+                        <strong data-fr="Livraisons:" data-en="Deliveries:">Livraisons:</strong> 11h-13h & 17h-20h
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 data-fr="Prêt à découvrir nos saveurs ?" data-en="Ready to discover our flavors?">Prêt à découvrir nos saveurs ?</h2>
+                <p data-fr="Commandez dès maintenant et laissez-vous transporter par nos créations culinaires" data-en="Order now and let yourself be transported by our culinary creations">Commandez dès maintenant et laissez-vous transporter par nos créations culinaires</p>
+                <button class="cta-button large primary" onclick="window.location.href='order.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-fr="Passer ma commande" data-en="Place my order">Passer ma commande</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="img/Sub Logo(5).png" alt="Bread Bros" class="logo-img" style="height:30px;">
+                        <span>Bread Bros</span>
+                    </div>
+                    <p data-fr="Street food africaine moderne et authentique" data-en="Modern and authentic African street food">Street food africaine moderne et authentique</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@breadbros.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Gatineau, QC</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-fr="Horaires" data-en="Hours">Horaires</h4>
+                    <p data-fr="Mardi - Samedi" data-en="Tuesday - Saturday">Mardi - Samedi</p>
+                    <p data-fr="Ouvert toute la journée" data-en="Open all day">Ouvert toute la journée</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-fr="Liens" data-en="Links">Liens</h4>
+                    <ul>
+                        <li><a href="#about" data-fr="À propos" data-en="About">À propos</a></li>
+                        <li><a href="#menu" data-fr="Menu" data-en="Menu">Menu</a></li>
+                        <li><a href="order.html" data-fr="Commander" data-en="Order">Commander</a></li>
+                        <li><a href="#services" data-fr="Services" data-en="Services">Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Bread Bros.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="i18n.js"></script>
+</body>
+</html>
